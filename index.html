@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>イベント紹介 ＆ 参加メリット分析</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink: #FFB6C1;
+      --lavender: #E6E6FA;
+      --mint: #B5EAD7;
+      --accent: #FF85A1;
+      --dark: #3D2B4F;
+      --white: #FFFFFF;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      background: linear-gradient(135deg, #FFF0F5 0%, #F0EEFF 50%, #F0FFF8 100%);
+      min-height: 100vh;
+      color: var(--dark);
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: linear-gradient(135deg, var(--pink) 0%, var(--lavender) 100%);
+      padding: 24px 40px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(255, 133, 161, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before,
+    header::after {
+      content: '✦';
+      position: absolute;
+      font-size: 40px;
+      color: rgba(255,255,255,0.4);
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    header::before { left: 30px; }
+    header::after  { right: 30px; }
+
+    header h1 {
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      font-weight: 900;
+      color: var(--dark);
+      letter-spacing: 0.04em;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: #6B4F72;
+      margin-top: 6px;
+    }
+
+    /* ===== NAV DOTS ===== */
+    .nav-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 18px 0 10px;
+    }
+
+    .nav-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--lavender);
+      border: 2px solid var(--accent);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .nav-dot.active {
+      background: var(--accent);
+      transform: scale(1.3);
+    }
+
+    /* ===== SLIDESHOW ===== */
+    .slideshow-container {
+      position: relative;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px 20px;
+    }
+
+    .slide {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 8px 40px rgba(100, 60, 120, 0.18);
+      display: block;
+    }
+
+    /* ===== CONTROLS ===== */
+    .controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      padding: 16px 0 24px;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--accent) 0%, #C77DFF 100%);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 32px;
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(255, 133, 161, 0.4);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255, 133, 161, 0.5);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn:disabled {
+      background: #D8D8D8;
+      box-shadow: none;
+      cursor: default;
+      transform: none;
+    }
+
+    .slide-counter {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #8B5E9A;
+      min-width: 70px;
+      text-align: center;
+    }
+
+    /* ===== THUMBNAIL STRIP ===== */
+    .thumbnail-strip {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 0 20px 32px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .thumb {
+      width: calc(16.66% - 10px);
+      min-width: 100px;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 3px solid transparent;
+      transition: border-color 0.3s, transform 0.2s;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .thumb:hover {
+      transform: translateY(-3px);
+    }
+
+    .thumb.active {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 6px 20px rgba(255, 133, 161, 0.4);
+    }
+
+    .thumb img {
+      width: 100%;
+      display: block;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: linear-gradient(135deg, var(--lavender) 0%, var(--pink) 100%);
+      text-align: center;
+      padding: 20px 40px;
+      font-size: 0.85rem;
+      color: #6B4F72;
+      border-top: 2px solid rgba(255,133,161,0.3);
+    }
+
+    footer span {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* ===== FULLSCREEN BUTTON ===== */
+    .fullscreen-btn {
+      background: transparent;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      border-radius: 50px;
+      padding: 8px 20px;
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .fullscreen-btn:hover {
+      background: var(--accent);
+      color: white;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      header { padding: 16px 20px; }
+      .thumb { min-width: 80px; }
+      .btn { padding: 10px 22px; font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>✨ イベント紹介 ＆ 参加メリット分析 ✨</h1>
+    <p>Gmail から抽出した 3月15日以降の注目イベント｜全4イベント｜制作：柳町さくら</p>
+  </header>
+
+  <div class="nav-dots" id="navDots"></div>
+
+  <div class="slideshow-container">
+    <div class="slide active" data-index="0">
+      <img src="images/slide_1_title_generated.webp" alt="タイトル：イベント紹介 ＆ 参加メリット分析" />
+    </div>
+    <div class="slide" data-index="1">
+      <img src="images/slide_2_event1_generated.webp" alt="イベント1：キャリアアップ女子会 × Manus AI 活用術" />
+    </div>
+    <div class="slide" data-index="2">
+      <img src="images/slide_3_event2_generated.webp" alt="イベント2：請求書発行システム 実演比較・選定会" />
+    </div>
+    <div class="slide" data-index="3">
+      <img src="images/slide_4_event3_generated.webp" alt="イベント3：ビジネスリーダーの思考法 | BCG元日本代表 × 渋澤健氏" />
+    </div>
+    <div class="slide" data-index="4">
+      <img src="images/slide_5_event4_generated.webp" alt="イベント4：顧客起点マーケティングカレッジ（全10回）" />
+    </div>
+    <div class="slide" data-index="5">
+      <img src="images/slide_6_summary_generated.webp" alt="まとめ：イベント一覧 ＆ 参加優先度" />
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="prevBtn" onclick="changeSlide(-1)">◀ 前へ</button>
+    <span class="slide-counter" id="counter">1 / 6</span>
+    <button class="btn" id="nextBtn" onclick="changeSlide(1)">次へ ▶</button>
+    <button class="fullscreen-btn" onclick="toggleFullscreen()">⛶ 全画面</button>
+  </div>
+
+  <div class="thumbnail-strip" id="thumbStrip"></div>
+
+  <footer>
+    <p>制作：<span>柳町さくら</span>　｜　作成日：2026年3月14日　｜　Gmail から抽出した注目イベント情報</p>
+  </footer>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const navDotsContainer = document.getElementById('navDots');
+    const thumbStrip = document.getElementById('thumbStrip');
+    const counter = document.getElementById('counter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    let current = 0;
+    const total = slides.length;
+
+    const slideLabels = [
+      'タイトル',
+      'Manus AI',
+      '請求書システム',
+      'BCG × 渋澤健',
+      'マーケカレッジ',
+      'まとめ'
+    ];
+
+    const imagePaths = [
+      'images/slide_1_title_generated.webp',
+      'images/slide_2_event1_generated.webp',
+      'images/slide_3_event2_generated.webp',
+      'images/slide_4_event3_generated.webp',
+      'images/slide_5_event4_generated.webp',
+      'images/slide_6_summary_generated.webp'
+    ];
+
+    // Build nav dots
+    for (let i = 0; i < total; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+      dot.addEventListener('click', () => goTo(i));
+      navDotsContainer.appendChild(dot);
+    }
+
+    // Build thumbnails
+    for (let i = 0; i < total; i++) {
+      const thumb = document.createElement('div');
+      thumb.className = 'thumb' + (i === 0 ? ' active' : '');
+      thumb.innerHTML = `<img src="${imagePaths[i]}" alt="${slideLabels[i]}" title="${slideLabels[i]}" />`;
+      thumb.addEventListener('click', () => goTo(i));
+      thumbStrip.appendChild(thumb);
+    }
+
+    function goTo(index) {
+      slides[current].classList.remove('active');
+      document.querySelectorAll('.nav-dot')[current].classList.remove('active');
+      document.querySelectorAll('.thumb')[current].classList.remove('active');
+
+      current = index;
+
+      slides[current].classList.add('active');
+      document.querySelectorAll('.nav-dot')[current].classList.add('active');
+      document.querySelectorAll('.thumb')[current].classList.add('active');
+
+      counter.textContent = `${current + 1} / ${total}`;
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === total - 1;
+    }
+
+    function changeSlide(dir) {
+      const next = current + dir;
+      if (next >= 0 && next < total) goTo(next);
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
+      if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   changeSlide(-1);
+    });
+
+    // Touch swipe
+    let touchStartX = 0;
+    document.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; });
+    document.addEventListener('touchend', (e) => {
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 50) changeSlide(diff > 0 ? 1 : -1);
+    });
+
+    function toggleFullscreen() {
+      const el = document.querySelector('.slideshow-container');
+      if (!document.fullscreenElement) {
+        el.requestFullscreen && el.requestFullscreen();
+      } else {
+        document.exitFullscreen && document.exitFullscreen();
+      }
+    }
+
+    // Init state
+    prevBtn.disabled = true;
+    goTo(0);
+  </script>
+</body>
+</html>
